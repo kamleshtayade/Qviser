@@ -187,6 +187,26 @@ With the default of 12 hours, running `qviser` at any point in the **second half
 - To keep the token alive without running `qviser` by hand, schedule a run at least once within each renewal window, e.g. a cron job every 12 hours: `0 */12 * * * cd /path/to/qviser && uv run qviser`.
 - Renewal only works for tokens generated on Dhan Web.
 
+#### Portfolio and ledger dashboard
+
+The Streamlit dashboard shows holdings, cost basis by exchange, and ledger activity for Kamlesh or Bharti. It does not submit orders. Choose an account and date range, then select **Load portfolio and ledger** to request data from Dhan. Switching accounts clears the previously loaded account data. Kamlesh's profile uses the existing `.env` settings and token-renewal flow.
+
+Configure Bharti's credentials in `.streamlit/secrets.toml` (the file is gitignored):
+
+```toml
+[users.Bharti]
+dhan_client_id = "bharti_client_id"
+dhan_access_token = "bharti_access_token"
+```
+
+Run the dashboard from the repository root:
+
+```bash
+uv run streamlit run src/qviser/dashboard.py
+```
+
+The dashboard uses the existing auto-renewal for Kamlesh. Replace Bharti's Dhan access token in the secrets configuration when it expires.
+
 #### Trading configuration
 
 Copy the sample configuration and set up your trading configuration:
